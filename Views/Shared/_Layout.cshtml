@@ -1,0 +1,60 @@
+﻿<nav class="navbar navbar-expand-sm navbar-dark bg-dark border-bottom box-shadow mb-3">
+    <div class="container-fluid">
+        <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Fertilizer Shop</a>
+        <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+            <ul class="navbar-nav flex-grow-1">
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Home" asp-action="Index">หน้าหลัก</a>
+                    </li>
+
+                    @if (User.IsInRole("Owner"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Account" asp-action="Users">จัดการพนักงาน</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Reports" asp-action="Index">รายงานภาพรวม</a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole("Manager") || User.IsInRole("Owner"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Products" asp-action="Index">สต็อกสินค้า</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Promotions" asp-action="Index">โปรโมชั่น</a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole("Cashier") || User.IsInRole("Owner"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-warning fw-bold" asp-controller="Sales" asp-action="POS">หน้าขาย (POS)</a>
+                        </li>
+                    }
+                }
+            </ul>
+            
+            <ul class="navbar-nav">
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <li class="nav-item">
+                        <span class="nav-link text-light">สวัสดี, @User.Identity.Name (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-danger btn-sm text-white" asp-controller="Account" asp-action="Logout">ออกจากระบบ</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Account" asp-action="Login">เข้าสู่ระบบ</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>

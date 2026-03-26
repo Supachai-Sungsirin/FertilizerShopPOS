@@ -1,0 +1,90 @@
+@model IEnumerable<FertilizerShop.Models.User>
+@{  
+    @* Layout = "_PublicLayout"; *@
+    ViewData["Title"] = "จัดการผู้ใช้งาน";
+}
+
+@section Styles{
+<style>
+.user-card{
+    border:none;
+    border-radius:12px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.08);
+}
+
+.table thead{
+    background:#f8f9fa;
+}
+
+.table td{
+    vertical-align:middle;
+}
+
+.btn-sm{
+    border-radius:20px;
+}
+</style>
+}
+
+<div class="card user-card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h5 class="mb-0">จัดการผู้ใช้งาน</h5>
+                <small class="text-muted">รายการพนักงานทั้งหมดในระบบ</small>
+            </div>
+            <a asp-action="Register" asp-controller="Account" class="btn btn-success btn-sm">
+                เพิ่มพนักงาน
+            </a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>รหัสพนักงาน</th>
+                        <th>ชื่อ</th>
+                        <th>นามสกุล</th>
+                        <th>Role ID</th>
+                        <th>สถานะ</th>
+                        <th class="text-center">จัดการ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.UserId</td>
+                        <td>@user.EmployeeId</td>
+                        <td>@user.FirstName</td>
+                        <td>@user.LastName</td>
+                        <td>@user.RoleId</td>
+                        <td>
+                            @* เช็คสถานะ IsActive เพื่อโชว์ป้ายสีสวยๆ *@
+                            @if(user.IsActive == true)
+                            {
+                                <span class="badge bg-success">ใช้งานอยู่</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">ปิดใช้งาน</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            <a asp-route-UID="@user.UserId" asp-action="Edit" asp-controller="Account"
+                               class="btn btn-warning btn-sm me-1">
+                                แก้ไข
+                            </a>
+                            <a asp-route-UID="@user.UserId" asp-action="Delete" asp-controller="Account"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('ต้องการลบพนักงานรหัส @user.EmployeeId หรือไม่?')">
+                                ลบ
+                            </a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

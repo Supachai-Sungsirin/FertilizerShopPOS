@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "หน้าแรก";
+}
+
+@section Styles{
+<style>
+
+.hero{
+    background:linear-gradient(135deg,#198754,#2e9f6b);
+    color:white;
+    padding:70px 30px;
+    border-radius:14px;
+}
+
+.feature-card{
+    border:none;
+    border-radius:12px;
+    transition:0.2s;
+    box-shadow:0 8px 25px rgba(0,0,0,0.05);
+}
+
+.feature-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 35px rgba(0,0,0,0.08);
+}
+
+.section-title{
+    font-weight:600;
+}
+
+</style>
+}
+
+<div class="hero text-center mb-5">
+
+    <h1 class="fw-bold mb-3">
+        ระบบจัดการร้านชาติชายฟาร์ม
+    </h1>
+
+    <p class="mb-4">
+        ระบบช่วยบริหารจัดการร้านปุ๋ยอย่างมีประสิทธิภาพ  
+        จัดการสินค้า ผู้ใช้งาน และข้อมูลต่าง ๆ ได้ในที่เดียว
+    </p>
+
+    <a href="/account/register" class="btn btn-warning btn-lg text-white me-2">
+        สมัครใช้งาน
+    </a>
+
+    <a href="/account/login" class="btn btn-outline-light btn-lg">
+        เข้าสู่ระบบ
+    </a>
+
+</div>

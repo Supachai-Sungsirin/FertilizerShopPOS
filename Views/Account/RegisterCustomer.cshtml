@@ -1,0 +1,32 @@
+@model FertilizerShop.Models.Customer
+@{
+    ViewData["Title"] = "สมัครสมาชิกสมาชิก";
+}
+
+<div class="register-section">
+    <div class="card register-card">
+        <div class="card-body p-4 p-md-5">
+            <div class="text-center mb-4">
+                <h4 class="register-title">สมัครสมาชิก (Customer)</h4>
+                <p class="register-subtitle">สะสมแต้มและรับสิทธิพิเศษจากทางร้าน</p>
+            </div>
+
+            <form asp-action="RegisterCustomer" method="post">
+                <div class="mb-3">
+                    <label class="form-label">ชื่อ-นามสกุล</label>
+                    <input asp-for="FullName" class="form-control" placeholder="ชื่อ นามสกุล" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">เบอร์โทรศัพท์</label>
+                    <input asp-for="Phone" class="form-control" placeholder="08XXXXXXXX" maxlength="10" required>
+                </div>
+                
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-success btn-register">
+                        ยืนยันการสมัคร
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

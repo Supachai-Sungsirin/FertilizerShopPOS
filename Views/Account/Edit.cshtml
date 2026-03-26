@@ -1,0 +1,109 @@
+@model FertilizerShop.Models.User
+@{
+    ViewData["Title"] = "แก้ไขข้อมูลพนักงาน";
+}
+
+@section Styles{
+<style>
+.register-section{
+    min-height:75vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.register-card{
+    max-width:520px;
+    width:100%;
+    border:none;
+    border-radius:12px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+
+.register-title{
+    font-weight:600;
+    color:#2f3e46;
+}
+
+.register-subtitle{
+    font-size:14px;
+    color:#6c757d;
+}
+
+.form-control, .form-select {
+    border-radius:8px;
+    padding:10px;
+}
+
+.btn-register{
+    padding:10px;
+    border-radius:30px;
+    font-weight:500;
+}
+
+.login-link{
+    text-decoration:none;
+}
+</style>
+}
+
+<div class="register-section">
+    <div class="card register-card">
+        <div class="card-body p-4 p-md-5">
+            <div class="text-center mb-4">
+                <h4 class="register-title">แก้ไขข้อมูลพนักงาน</h4>
+                <small class="register-subtitle">แก้ไขรายละเอียดพนักงานในระบบ</small>
+            </div>
+
+            <form asp-controller="Account" asp-action="Edit" method="post">
+                
+                <input type="hidden" asp-for="UserId" />
+                
+                <div class="mb-3">
+                    <label class="form-label">รหัสพนักงาน</label>
+                    <input type="text" class="form-control" placeholder="เช่น EMP001" required asp-for="EmployeeId">
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">ชื่อ</label>
+                        <input type="text" class="form-control" placeholder="ชื่อจริง" required asp-for="FirstName">
+                    </div>
+                    <div class="col-md-6 mt-3 mt-md-0">
+                        <label class="form-label">นามสกุล</label>
+                        <input type="text" class="form-control" placeholder="นามสกุล" required asp-for="LastName">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">รหัสผ่าน (Hash)</label>
+                    <input type="text" class="form-control" placeholder="กำหนดรหัสผ่านใหม่" required asp-for="PasswordHash">
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label">ประเภทผู้ใช้งาน (Role)</label>
+                        <select class="form-select" asp-for="RoleId">
+                            <option value="1">ผู้ดูแลระบบ (Admin)</option>
+                            <option value="2">แคชเชียร์ (Cashier)</option>
+                            <option value="3">พนักงานทั่วไป</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mt-3 mt-md-0">
+                        <label class="form-label">สถานะการใช้งาน</label>
+                        <select class="form-select" asp-for="IsActive">
+                            <option value="true">เปิดใช้งาน (Active)</option>
+                            <option value="false">ระงับการใช้งาน (Inactive)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-warning btn-register">
+                        บันทึกการแก้ไข
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

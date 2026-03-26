@@ -1,0 +1,24 @@
+@* Views/Shared/_Sidebar.cshtml *@
+<div class="sidebar bg-light border-right" id="sidebar-wrapper">
+    <div class="list-group list-group-flush">
+        @if (User.IsInRole("Owner"))
+        {
+            <div class="list-group-item bg-primary text-white">OWNER MENU</div>
+            <a asp-controller="Account" asp-action="Users" class="list-group-item list-group-item-action">พนักงาน [DFD 1.0]</a>
+            <a asp-controller="Reports" asp-action="Sales" class="list-group-item list-group-item-action">รายงาน [DFD 5.0]</a>
+        }
+
+        @if (User.IsInRole("Manager") || User.IsInRole("Owner"))
+        {
+            <div class="list-group-item bg-success text-white">MANAGER MENU</div>
+            <a asp-controller="Products" asp-action="Inventory" class="list-group-item list-group-item-action">คลังสินค้า [DFD 2.0]</a>
+            <a asp-controller="Promotions" asp-action="Index" class="list-group-item list-group-item-action">โปรโมชั่น [DFD 3.0]</a>
+        }
+
+        @if (User.IsInRole("Cashier") || User.IsInRole("Owner"))
+        {
+            <div class="list-group-item bg-warning">CASHIER MENU</div>
+            <a asp-controller="Sales" asp-action="POS" class="list-group-item list-group-item-action fw-bold text-dark">หน้าขาย POS [DFD 4.0]</a>
+        }
+    </div>
+</div>

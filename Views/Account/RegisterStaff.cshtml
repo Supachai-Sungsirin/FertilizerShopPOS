@@ -1,0 +1,57 @@
+@model FertilizerShop.Models.User
+@{
+    ViewData["Title"] = "เพิ่มพนักงานใหม่";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">เพิ่มพนักงานใหม่ (Staff Registration)</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="RegisterStaff" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label class="form-label">รหัสพนักงาน (Employee ID)</label>
+                            <input asp-for="EmployeeId" class="form-control" placeholder="เช่น EMP001" required />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">ชื่อ</label>
+                                <input asp-for="FirstName" class="form-control" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">นามสกุล</label>
+                                <input asp-for="LastName" class="form-control" required />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">รหัสผ่านเริ่มต้น</label>
+                            <input asp-for="PasswordHash" type="password" class="form-control" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">ตำแหน่ง (Role)</label>
+                            <select asp-for="RoleId" class="form-select" required>
+                                <option value="">-- เลือกตำแหน่ง --</option>
+                                <option value="1">เจ้าของร้าน (Owner)</option>
+                                <option value="2">ผู้จัดการร้าน (Manager)</option>
+                                <option value="3">แคชเชียร์ (Cashier)</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">บันทึกข้อมูลพนักงาน</button>
+                            <a asp-action="Users" class="btn btn-link text-secondary mt-2">ยกเลิก</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
